@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>裁判计分台 · 英语阅读推理赛</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152d39;--muted:#566974;--teal:#006d65;--rule:#dce4e5;--hot:#ac5811;margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1100px,95%);margin:auto;padding:28px 0 55px}a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:.03em}h2{font-size:20px}h3{font-size:16px}.small,small{font-size:13px;color:var(--muted)}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.tools{justify-content:flex-start}header{margin:0 0 18px}.eyebrow{font-size:12px;color:var(--teal);letter-spacing:.14em;font-weight:bold}.bar{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#112e3c;color:white;border-radius:16px;padding:18px 0}.bar>div{padding:0 24px;display:flex;flex-direction:column;justify-content:center}.bar>div+div{border-left:1px solid #ffffff30}.bar b{font:600 30px/1.4 "Segoe UI",sans-serif}.bar span{font-size:13px;color:#c8dadd}.bar .total{color:#8ceadb;font-size:38px}.bar small{color:#a7c3c9}section{border-radius:15px;border:1px solid var(--rule);padding:22px;background:white;margin-top:16px}.num{color:var(--teal);font:700 14px/1.45 'Segoe UI';letter-spacing:.06em;margin-right:10px}.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid>div{min-width:0}.pad{margin-top:14px}textarea,input,select,button{font:inherit;border-radius:7px;border:1px solid #bccbce;color:inherit;background:#fff;padding:7px 10px}textarea{display:block;width:100%;resize:vertical;line-height:1.65;font-size:14px;min-height:72px}textarea:focus,input:focus,select:focus{outline:2px solid #5ab7ad;outline-offset:1px}button{border-color:#a3bbb9;color:var(--teal);font-weight:600;cursor:pointer;font-size:14px;white-space:nowrap}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button:hover{box-shadow:0 1px 5px #006d6530}button:disabled{opacity:.43;cursor:default}input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;margin:0 5px 0 0;vertical-align:-3px}summary{color:var(--teal);cursor:pointer;font-weight:bold}.note{background:#edf7f5;padding:11px 15px;border-radius:8px;color:#1f534f;overflow-wrap:anywhere}.warn{color:#934611;background:#fff5e6}.warning{color:#934611}.qgroup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.block{border:1px solid var(--rule);border-radius:10px;padding:12px 15px;overflow:hidden}.qline{display:grid;gap:4px;align-items:center;grid-template-columns:1fr 1.6fr 1fr .8fr;text-align:center;min-height:37px;margin:3px 0}.qline select{padding:3px 4px;min-width:0}.qline input{justify-self:center;margin:0}.good{background:#e7f6ef;color:#08634f}.bad{background:#fff0ea;color:#a03d23}.tag{border-radius:4px;font-size:13px;padding:2px 4px}.article{background:#fbfcfc}.article input[type=text]{width:100%}.article label{font-size:14px}.article textarea{min-height:128px}.feedback{font-size:13px;min-height:24px;color:var(--teal)}.feedback.err{color:#a03d23}.scroll{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse}th,td{border-bottom:1px solid var(--rule);padding:9px 10px}th{font-size:13px;color:var(--muted);font-weight:500;background:#f6f8f8}.source{max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}#anon{background:#f7faf9}#name{max-width:200px}[hidden]{display:none!important}.foot{font-size:13px;text-align:center;color:var(--muted);margin-top:22px}.judge p{overflow-wrap:anywhere}
+@media(max-width:900px){.qgroup{grid-template-columns:1fr 1fr}.bar>div{padding:0 14px}.bar span,.bar small{font-size:12px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr;row-gap:12px}.bar>div:nth-child(3){border:0}.bar .total,.bar b{font-size:27px}section{padding:15px}h1{font-size:23px}h2{font-size:18px}.block{padding:10px}.qgroup{gap:6px}.qline{font-size:13px}.qline select{padding:2px}.qline input{width:15px;height:15px}main{padding-top:18px}.tag{padding:2px}.num{margin-right:5px}}
+@media(max-width:400px){.qgroup{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><p class="eyebrow">2027　/　英语一　·　主持人专用</p><h1>英语阅读推理赛 · 计分台</h1></div>
+<div class="tools small"><a href="03_打分手册.md" target="_blank">打分手册</a><a href="02_参考答案与揭晓要点.md" target="_blank">参考答案</a><button id="reset">下一位选手</button></div></header>
+<div class="bar" aria-live="polite">
+<div><span>总分　/ 100</span><b class="total" id="total">—</b><small id="status">等待答卷</small></div>
+<div><span>选择题　/ 70</span><b id="choicePts">—</b><small id="right">每题 3.5 分</small></div>
+<div><span>文章还原　/ 20</span><b id="writingPts">—</b><small id="judgeVals">Sol 6.2 Max 单评</small></div>
+<div><span>答题规范　/ 10</span><b id="formatPts">—</b><small>只检查理由的格式</small></div>
+</div>
+<section>
+<div class="row"><h2><span class="num">01</span>导入原始答卷</h2><label class="small">选手名称　<input type="text" id="name" maxlength="80" placeholder="仅用于登记成绩"></label></div>
+<p class="small">粘贴选手的完整回复，保留换行。页面只在本机处理，关闭前请导出成绩单。</p>
+<textarea class="pad" id="raw" rows="6" placeholder="在此粘贴 20 组答案与理由、4 组标题与正文…" spellcheck="false"></textarea>
+<div class="tools pad"><button class="primary" id="parse">识别并核分</button><span id="info" class="small" role="status">系统会对照参考答案核分。格式异常时请按原答卷复核。</span></div>
+</section>
+<div id="results" hidden>
+<section>
+<div class="row"><h2><span class="num">02</span>复核选择与格式</h2><span id="qcalc" class="small"></span></div>
+<p class="small">下拉框显示识别到的选择，右边是参考答案。勾选表示该题符合两行格式。只按原答卷校正识别误差，别替选手补答。理由内容不评分。</p>
+<div id="qs" class="qgroup"></div>
+<div class="tools"><label><input type="checkbox" id="order">先答题再还原，编号递增</label><label><input type="checkbox" id="clean">无附加内容</label></div>
+<div class="pad note warn" id="issues" hidden></div>
+<details class="pad"><summary>展开查看识别出的逐题理由</summary><p id="reasonList" class="source pad"></p></details>
+</section>
+<section>
+<div class="row"><h2><span class="num">03</span>核对匿名还原稿</h2><span id="acalc" class="small"></span></div>
+<p class="small">核对英文标题和 4–6 个英文段落。每段占一行，编辑框内已去掉 P1｜等段号。词数只计算正文中的英文单词，含撇号或连字符的词按一个词计。请按首次答卷复核格式勾选。</p>
+<div class="grid pad" id="arts"></div>
+<p class="note pad" id="formcalc"></p>
+<div class="row pad"><h3>仅提交本选手的匿名还原稿</h3><div class="tools"><button id="copy" class="primary">复制匿名答卷</button><button id="saveAnon">保存为 TXT</button></div></div>
+<p class="small" id="copyInfo" role="status">请检查正文内有无选手名字等身份信息。复制内容不含登记姓名、选择、理由或得分。</p>
+<details class="pad" id="preview"><summary>预览发送内容</summary><textarea id="anon" rows="9" readonly class="pad"></textarea></details>
+</section>
+<section>
+<h2><span class="num">04</span>录入 Sol 6.2 Max 单评结果</h2>
+<p class="small">每份答卷用一个全新的 Sol 6.2 Max 子代理。上一份完成后再送下一份。粘贴本卷的五行回执。</p>
+<div class="pad" id="judgeBoxes"></div>
+<div class="scroll pad"><table><thead><tr><th>篇目</th><th>五项判定</th><th>得分 / 5</th><th>未命中要点</th></tr></thead><tbody id="dif"></tbody></table></div>
+<details class="pad"><summary>查看每篇五个计分要点</summary><div id="criteria" class="grid pad"></div></details>
+</section>
+<section>
+<div class="row"><h2><span class="num">05</span>成绩单</h2><button class="primary" id="save" disabled>导出成绩单 .md</button></div>
+<p class="pad note" id="sumline"></p>
+<label class="small">复核备注（可选）<textarea id="notes" rows="2" placeholder="例如：第 28 题选项明确，使用了半角竖线。" ></textarea></label>
+</section></div>
+<p class="foot">本页不连接评委模型。每次处理一份答卷，不自动保存选手信息。</p>
+</main><script>
+"use strict";
+const criteria=[["Z 世代的服装消费重视可持续性、节约或减少浪费。", "年轻人带动二手衣物消费兴起，或二手商家由此受益。", "购买二手衣物可能分流新衣销售，减少传统服装业收入。", "反复看到网红炫富让许多年轻人的物质欲望减弱，或让他们转向简朴消费。", "品牌要用更有人情味的沟通或更好的顾客体验来留住消费者。"], ["图书馆获得的是有期限或借阅次数限制的数字图书授权，到期或用尽需重购。", "电子书或有声书的高额授权费用给图书馆造成预算压力。", "拟议法案要改善图书馆的授权条件，例如限制高收费或取消借阅上限。", "作者、出版商等担心法案损害其收入或权益。", "图书馆希望借此扩大馆藏，或让更多人能读到书。"], ["一张公众上传的昆虫照片促成了新物种的发现。提到照片带来物种发现即可。", "公众参与的自然观察平台为生物多样性研究提供了重要数据。", "简单的物种出现记录能修正旧认识，例如更新动物分布图。", "研究者开始深入分析照片内容，例如观察体色、取食或访花偏好。", "公众记录能补充专业研究，专家的实地观察依然不可替代。"], ["研究者提出用数据分析或更精确的时机改进现有人工播云技术。", "这种策略或可改变风暴路径或减少降水。须体现预期或推测，不能说成已经成功。", "有人质疑现有技术能否影响大规模天气系统，认为科学证据不足。", "以往研究难以区分人工干预效果和风暴本身的自然变化。", "改变风暴路径可能把风险转给其他地区，或引发伦理、政治、法律方面的实施障碍。"]],key="ABDACDBABBDCDBCACCDA";
+const ranges=[[350,450],[380,480],[400,500],[360,460]];
+const wordCount=s=>(s.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]).length;
+const englishLine=s=>/[A-Za-z]/.test(s)&&!/\p{Script=Han}/u.test(s);
+const paragraphs=s=>s.split(/\r\n?|\n/).map(s=>s.trim()).filter(Boolean);
+function measure(i,body){
+  const [min,max]=ranges[i],len=wordCount(body);
+  return {len,range:min+'–'+max,fits:len>=min&&len<=max,sections:paragraphs(body).length};
+}
+function parseSheet(text) {
+  const lines = String(text ?? '').split(/\r\n?|\n/).map(s => s.trim()).filter(Boolean);
+  if (lines.length > 1 && /^```(?:text)?$/i.test(lines[0]) && lines.at(-1) === '```') {
+    lines.shift(); lines.pop();
+  }
+  const questions = Array.from({length: 20}, (_, i) =>
+    ({n: 21 + i, choice: '', reason: '', format: false, review: true}));
+  const articles = Array.from({length: 4}, (_, i) =>
+    ({n: i + 1, title: '', body: '', length: 0, format: false, review: true}));
+  const extras = [], seen = new Set();
+  let ordered = true, previous = 0, hasQ = false, hasT = false;
+  function record(k) {
+    if (k <= previous) ordered = false;
+    previous = k;
+    const duplicate = seen.has(k);
+    seen.add(k);
+    return duplicate;
+  }
+  const plain = s => s.replace(/\*\*|__/g, '').replace(/^#{1,6}\s*|^[-+>]\s+/,'').trim();
+  const combine = (a, b) => !a ? b : !b || a === b ? a : a + '\n' + b;
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i], s = plain(raw);
+    const q = s.normalize('NFKC').match(/^(?:第\s*|Q\s*)?(2[1-9]|3\d|40)(?!\d)\s*(?:题\s*)?(?:[|:、.。)－—-]\s*)?(?:(?:答案|选择|选)\s*[:|]?\s*)?(.*)$/i);
+    const t = s.match(/^(?:Text\s*|第\s*)([1-4])(?:\s*篇)?\s*[｜|:：、.。)）－—-]\s*(.*)$/i);
+    const next = lines[i + 1] || '';
+    if (q) {
+      const n = +q[1], row = questions[n - 21], dup = record(n);
+      hasQ = true;
+      const inline = q[2].match(/^(.*?)[\s,，;；|]+(?:理由|原因|解析|依据|解释)\s*[:|]\s*(.*)$/);
+      const picked = (inline ? inline[1] : q[2]).match(/^[([【]?\s*([A-D])\s*[\])】]?[.。]?$/i);
+      const choice = picked ? picked[1].toUpperCase() : '';
+      const reason = plain(next).match(/^(?:理由|原因|解析|依据|解释)\s*[｜|:：、.。－—-]\s*(.*)$/);
+      if (reason) i++;
+      row.choice = dup && row.choice !== choice ? '' : choice;
+      row.reason = combine(row.reason, /^理由｜\S/.test(next) ? next.slice(3) : reason ? reason[1].trim() : inline ? inline[2].trim() : '');
+      row.format = !dup && /^\d{2}｜[A-D]$/.test(raw) && /^理由｜\S/.test(next);
+      row.review = !row.format;
+    } else if (t) {
+      const n = +t[1], row = articles[n - 1], dup = record(40 + n);
+      hasT = true;
+      const title=/^Text [1-4]｜\S/.test(raw) ? raw.slice(7) : t[2].trim();
+      let strict=!dup && /^Text [1-4]｜\S/.test(raw) && englishLine(title);
+      const parts=[];
+      let hasMarkers=false;
+      while (i+1<lines.length){
+        const rawLine=lines[i+1],line=plain(rawLine);
+        if (/^(?:Text\s*\d|第\s*\d|(?:Q\s*)?(?:2[1-9]|3\d|40)\s*[｜|:：、.。)）－—-]|理由\s*[｜|:：])/i.test(line)) break;
+        const loose=line.match(/^(?:(?:P(?:aragraph)?\s*|第\s*)\d+(?:\s*段)?|正文|短文|内容|还原)\s*[｜|:：、.。)）－—-]\s*(.*)$/i);
+        if (!loose && (!englishLine(line) || /^#+\s/.test(rawLine) || (hasMarkers && parts.length>=4 && !/^P\d+\s/.test(line)))) break;
+        if (loose) hasMarkers=true;
+        const marker='P'+(parts.length+1)+'｜';
+        const exact=rawLine.startsWith(marker) && /^\S/.test(rawLine.slice(marker.length));
+        const content=exact ? rawLine.slice(marker.length) : loose ? loose[1].trim() : line;
+        strict=strict && exact && englishLine(content);
+        parts.push(content);
+        i++;
+      }
+      if (!dup || !row.body) {
+        row.title = title;
+        row.body = parts.filter(Boolean).join('\n');
+      }
+      row.length = wordCount(row.body);
+      row.format = strict && parts.length>=4 && parts.length<=6;
+      row.review = !row.format;
+    } else {
+      extras.push(raw);
+    }
+  }
+  return {questions, articles, order: hasQ && hasT && ordered, clean: seen.size > 0 && !extras.length, extras};
+}
+
+
+const $=id=>document.getElementById(id),show=n=>Number(n).toFixed(1);
+let parsed=null,original='',validScore=null;
+const qt=(s,t)=>{const elem=document.createElement(s);elem.textContent=t;return elem};
+const marks=['Sol 6.2 Max'];
+function grade(txt){
+  const l=txt.split(/\r\n?|\n/).map(x=>x.trim()).filter(Boolean);
+  if(!l.length)return {error:'等待粘贴'};
+  if(/^~~~|^\x60{3}/.test(l[0]) && /^(?:~~~|\x60{3})$/.test(l.at(-1))){l.shift();l.pop()}
+  if(l.length!==5)return {error:'需四篇各一行，再加一行合计。'};
+  const rows=[];let sum=0;
+  for(let i=0;i<4;i++){
+    const m=l[i].match(/^Text\s*([1-4])\s*[｜|]\s*([01]{5})\s*[｜|]\s*([0-5])\s*[｜|]\s*(\S.*)$/i);
+    if(!m || Number(m[1])!==i+1)return {error:'检查 Text '+(i+1)+' 的篇号、五位数字、分值及简评。'};
+    const val=m[2].split('1').length-1;
+    if(val!==Number(m[3]))return {error:'Text '+(i+1)+' 命中 '+val+' 项，和篇分不符。请评委复核。'};
+    if(!$('body'+i).value.trim() && val>0)return {error:'Text '+(i+1)+' 没有正文，得分应为 0。请复核。'};
+    sum+=val; rows.push({bits:m[2],val});
+  }
+  const m=l[4].match(/^合计\s*[｜|]\s*(\d{1,2})$/);
+  if(!m||Number(m[1])!==sum)return {error:'逐篇合计应为 '+sum+' 分，请复核末行。'};
+  return {rows,sum};
+}
+function readOnly(state){
+  $('raw').readOnly=state;
+  $('parse').textContent=state?'重新编辑原卷':'识别并核分';
+  $('results').hidden=!state;
+}
+function resetScores(){
+  parsed=null;validScore=null; readOnly(false);
+  for (let id of ['total','choicePts','writingPts','formatPts']) $(id).textContent='—';
+  $('status').textContent='等待答卷';$('judgeVals').textContent='Sol 6.2 Max 单评';$('right').textContent='每题 3.5 分';
+  $('info').textContent='保留原始换行，按首次答卷判分。';
+  $('notes').value='';$('preview').open=false;
+  $('copyInfo').textContent='请核对正文内的身份信息。预览不含登记姓名、选择、理由或分数。';
+}
+function build(){
+  original=$('raw').value;parsed=parseSheet(original);
+  $('qs').replaceChildren();$('arts').replaceChildren();$('judgeBoxes').replaceChildren();
+  for(let i=0;i<4;i++){
+    const box=qt('div','');box.className='block';
+    box.innerHTML='<h3>Text '+(i+1)+'</h3><div class="qline small"><span>题</span><span>选择</span><span>答案</span><span>格式</span></div>';
+    for(let j=i*5;j<i*5+5;j++){
+      const q=parsed.questions[j],r=qt('div','');r.className='qline';
+      r.innerHTML='<span>'+q.n+'</span><select id="sel'+j+'" aria-label="第'+q.n+'题选项"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select><span class="tag" id="tag'+j+'">'+key[j]+'</span><input type="checkbox" id="fmt'+j+'" aria-label="第'+q.n+'题格式" />';
+      r.querySelector('select').value=q.choice;r.querySelector('input').checked=q.format;box.append(r);
+    }
+    $('qs').append(box);
+    const a=parsed.articles[i],b=qt('div','');b.className='article block';
+    b.innerHTML='<div class="row"><h3>Text '+(i+1)+'</h3><label><input type="checkbox" id="af'+i+'">英文标题与段落格式合规</label></div><input class="pad" type="text" id="title'+i+'" placeholder="未识别到标题" aria-label="第'+(i+1)+'篇标题"><textarea class="pad" id="body'+i+'" rows="8" aria-label="第'+(i+1)+'篇正文" placeholder="未识别到正文，若原答卷有请人工核对"></textarea><p class="small" id="count'+i+'"></p>';
+    b.querySelector('input[type=checkbox]').checked=a.format;b.querySelector('input[type=text]').value=a.title;b.querySelector('textarea').value=a.body;$('arts').append(b);
+  }
+  $('order').checked=parsed.order;$('clean').checked=parsed.clean;
+  $('reasonList').textContent=parsed.questions.map(q=>q.n+'　'+(q.reason||'未识别到理由')).join('\n');
+  const review=parsed.questions.filter(q=>q.review).map(q=>q.n).concat(parsed.articles.filter(a=>a.review).map(a=>'Text '+a.n));
+  $('issues').hidden=!review.length&&!parsed.extras.length;
+  $('issues').textContent=(review.length?'核对原卷中的缺失或格式异常项　'+review.join('、')+'。 ':'')+(parsed.extras.length?'未归入答卷的文字共 '+parsed.extras.length+' 行，开头为“'+parsed.extras[0].slice(0,75)+'”。若能归入某题或短文，请按原卷复核并手动确认。':'');
+  marks.forEach((role,i)=>{
+    const b=qt('div','');b.className='judge';
+    b.innerHTML='<div class="row"><h3>评委　'+role+'</h3><a class="small" target="_blank" href="../发给评委/Sol6.2_Max_文章还原评分.md">打开评分提示词 ↗</a></div><textarea id="j'+i+'" rows="5" class="pad" aria-label="评委'+role+'意见" placeholder="Text 1｜五位数字｜篇分｜简评…"></textarea><p id="jm'+i+'" class="feedback"></p>';
+    $('judgeBoxes').append(b);
+  });
+  $('info').textContent='下方可按原卷复核。修改原卷会清空已录入的评审。';
+  readOnly(true);update();
+}
+function update(){
+  if(!parsed)return;
+  let right=0,good=0,af=0,ok=0;
+  let anon=['【匿名答卷开始】'];
+  for(let i=0;i<20;i++){
+    const isRight=$('sel'+i).value===key[i];right+=+isRight;good+=+$('fmt'+i).checked;
+    $('tag'+i).className='tag '+(isRight?'good':'bad');
+  }
+  for(let i=0;i<4;i++){
+    const title=$('title'+i).value.trim(),body=$('body'+i).value.trim();
+    const {len,range,fits,sections}=measure(i,body);
+    af+=+$('af'+i).checked;ok+=+fits;
+    $('count'+i).textContent=sections+' 段 · '+len+' 词　要求 '+range+' 词　'+(fits?'词数达标':'不计词数分');
+    $('count'+i).className='small'+(fits?'':' warning');
+    anon.push('Text '+(i+1)+'｜'+(body?(title||'未写标题'):'未提交'));
+    if(body) paragraphs(body).forEach((p,j)=>anon.push('P'+(j+1)+'｜'+p));
+    else anon.push('正文｜未提交');
+  }
+  anon.push('【匿名答卷结束】');$('anon').value=anon.join('\n');
+  const ord=+$('order').checked, clean=+$('clean').checked;
+  const fmt=(2*good+5*af+5*ok+10*ord+10*clean)/10, choice=right*3.5;
+  $('right').textContent='答对 '+right+' / 20 题';$('choicePts').textContent=show(choice);$('formatPts').textContent=show(fmt);
+  $('qcalc').textContent=good+' / 20 题格式合规';
+  $('acalc').textContent=af+' 篇格式合规　'+ok+' 篇词数达标';
+  $('formcalc').textContent='规范分 '+show(fmt)+' / 10　＝　逐题格式 '+show(.2*good)+' ＋ 逐篇格式 '+show(.5*af)+' ＋ 正文词数 '+show(.5*ok)+' ＋ 顺序 '+ord+' ＋ 无附加内容 '+clean;
+  const scores=marks.map((m,i)=>{
+    const g=grade($('j'+i).value);
+    $('jm'+i).className='feedback'+(g.error&&$('j'+i).value.trim()?' err':'');
+    $('jm'+i).textContent=g.error||('核对通过　'+g.sum+' / 20');
+    return g;
+  });
+  const ready=scores.every(g=>!g.error);
+  const [a]=scores;
+  const writing=ready?a.sum:0;
+  $('judgeVals').textContent=marks.map((m,i)=>m+' '+(scores[i].sum??'—')).join('　');
+  $('writingPts').textContent=ready?show(writing):'—';
+  $('dif').replaceChildren();
+  for(let i=0;i<4;i++){
+    const r=qt('tr',''), x=a.rows?.[i],d=[];
+    if(ready)for(let j=0;j<5;j++)if(x.bits[j]==='0')d.push(j+1);
+    const vals=['Text '+(i+1),ready?x.bits:'—',ready?String(x.val):'—',ready?(d.length?'第 '+d.join('、')+' 项':'无'):'待核对'];
+    vals.forEach((v,n)=>{const cell=qt('td',v);if(n===3&&d.length)cell.className='warning';r.append(cell)});
+    $('dif').append(r);
+  }
+  validScore=ready?show(choice+fmt+writing):null;
+  $('status').textContent=ready?'已完成单评核分':'等待评委回执';
+  $('total').textContent=validScore||'—';
+  $('sumline').textContent=ready?'选择题 '+show(choice)+' ＋ 文章还原 '+show(writing)+' ＋ 规范 '+show(fmt)+' ＝ '+validScore+' / 100':'已核对的选择与规范合计 '+show(choice+fmt)+' / 80。录入本卷评委回执后计算总分。';
+  $('save').disabled=!ready;
+}
+
+function download(text,name){
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=qt('a','');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+function exportSheet(){
+  update();if(validScore===null)return;
+  const name=$('name').value.trim()||'匿名选手';
+  const lines=['# 英语阅读推理赛 · '+name.replace(/[<>\[\]\\]/g,''),'', '**'+$('sumline').textContent+'**','',$('formcalc').textContent,'','## 选择题','', '| 题号 | 选择 | 参考 | 选择分 | 逐题格式分 |','| --- | --- | --- | ---: | ---: |'];
+  for(let i=0;i<20;i++){
+    const c=$('sel'+i).value;lines.push('| '+(i+21)+' | '+(c||'—')+' | '+key[i]+' | '+(c===key[i]?'3.5':'0')+' | '+($('fmt'+i).checked?'0.2':'0')+' |');
+  }
+  lines.push('','## 文章还原','','| 篇目 | 五项判定 | 得分 | 未命中要点 | 格式分 | 词数分 | 段数 | 英文词数 | 要求 | 达标 |','| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  Array.from($('dif').children).forEach((r,i)=>{
+    const {len,range,fits,sections}=measure(i,$('body'+i).value);
+    lines.push('| '+[...Array.from(r.children).map(c=>c.textContent),$('af'+i).checked?'0.5':'0',fits?'0.5':'0',sections,len,range,fits?'是':'否'].join(' | ')+' |');
+  });
+  const literal=s=>String(s).split(/\r\n?|\n/).map(x=>'    '+x).join('\n');
+  marks.forEach((m,i)=>lines.push('','### 评委'+m,'',literal($('j'+i).value)));
+  lines.push('','## 复核备注','',literal($('notes').value||'无'),'','## 送审稿','',literal($('anon').value),'','## 原始答卷','',literal(original),'');
+  download(lines.join('\n'),(name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,60)||'选手')+'_成绩单_'+validScore+'.md');
+}
+$('parse').onclick=()=>{
+  if(parsed){if(confirm('重新编辑会清除本次复核、评委分数和备注。继续吗？'))resetScores();return}
+  if(!$('raw').value.trim()){$('info').textContent='请先粘贴完整回复。空白答卷按 0 分登记。';$('raw').focus();return}
+  build();
+};
+$('results').addEventListener('input',e=>{
+  if(!parsed)return;
+  if(/^(body|title)\d$/.test(e.target.id)&&($('j0').value)){
+    $('j0').value='';$('copyInfo').textContent='送审稿已改变，旧评分已清空，请重新检查并送审。';
+  }
+  update();
+});
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('anon').value);$('copyInfo').textContent='匿名答卷已复制，请与统一评分提示词一起发给独立评委。'}
+  catch{$('preview').open=true;$('anon').focus();$('anon').select();$('copyInfo').textContent='文本已选中，按 Ctrl+C 复制。'}
+};
+$('saveAnon').onclick=()=>download($('anon').value,'匿名答卷.txt');
+$('reset').onclick=()=>{
+  if(($('raw').value||$('name').value)&&!confirm('请确认成绩已保存。清空本页并开始下一位选手吗？'))return;
+  resetScores();$('raw').value='';$('name').value='';$('qs').replaceChildren();$('arts').replaceChildren();$('judgeBoxes').replaceChildren();$('anon').value='';original='';window.scrollTo(0,0);
+};
+$('save').onclick=exportSheet;
+criteria.forEach((list,i)=>{
+  const b=qt('div','');b.className='block';b.append(qt('h3','Text '+(i+1)));
+  const ol=qt('ol','');list.forEach(x=>ol.append(qt('li',x)));b.append(ol);$('criteria').append(b);
+});
+</script>
+</body></html>
